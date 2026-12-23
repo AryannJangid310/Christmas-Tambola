@@ -24,6 +24,7 @@ import {
 import { useTambola } from '../context/TambolaContext';
 import { tambolaService } from '../services/tambolaService';
 import { NUMBER_NICKNAMES } from '../lib/constants';
+import { playNumberChime, speakNumber } from '../lib/audio';
 import { OrnamentBadge } from '../components/FestiveArt';
 import { GameStatusBadge } from '../components/StatusBadge';
 import { NumberBoard90 } from '../components/NumberBoard90';
@@ -93,7 +94,9 @@ export function HostControlRoomPage() {
     setError(null);
     setBusy(true);
     try {
-      await tambolaService.callNextNumber();
+      const entry = await tambolaService.callNextNumber();
+      playNumberChime(soundMuted);
+      speakNumber(entry.number, speechEnabled);
       await refreshSummary();
     } catch (err) {
       setAutoCall(false);
@@ -101,13 +104,15 @@ export function HostControlRoomPage() {
     } finally {
       setBusy(false);
     }
-  }, [refreshSummary]);
+  }, [soundMuted, speechEnabled, refreshSummary]);
 
   const handleCallSpecific = async (num: number) => {
     setError(null);
     setBusy(true);
     try {
-      await tambolaService.callSpecificNumber(num);
+      const entry = await tambolaService.callSpecificNumber(num);
+      playNumberChime(soundMuted);
+      speakNumber(entry.number, speechEnabled);
       await refreshSummary();
     } catch (err) {
       setError(err instanceof Error ? err.message : `Could not call number ${num}.`);
