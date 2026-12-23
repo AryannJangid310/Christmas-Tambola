@@ -142,7 +142,7 @@ function defaultCategories(sessionId: string): PrizeCategory[] {
     },
     {
       rule_key: 'full_house',
-      name: 'Full House (Bumper)',
+      name: 'Full House',
       short_label: 'Full House',
       description: 'All 15 numbers on your digital Tambola ticket.',
       prize_label: '',

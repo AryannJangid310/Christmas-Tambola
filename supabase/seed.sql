@@ -24,7 +24,7 @@ insert into public.prize_categories (
   ('00000000-0000-4000-8000-000000002026', 'top_line', 'Top Line', 'Top Row', 'All 5 numbers in the top row of your ticket.', '', 0, 1, 2, true),
   ('00000000-0000-4000-8000-000000002026', 'middle_line', 'Middle Line', 'Mid Row', 'All 5 numbers in the middle row of your ticket.', '', 0, 1, 3, true),
   ('00000000-0000-4000-8000-000000002026', 'bottom_line', 'Bottom Line', 'Bot Row', 'All 5 numbers in the bottom row of your ticket.', '', 0, 1, 4, true),
-  ('00000000-0000-4000-8000-000000002026', 'full_house', 'Full House (Bumper)', 'Full House', 'All 15 numbers on your digital Tambola ticket.', '', 0, 1, 5, true)
+  ('00000000-0000-4000-8000-000000002026', 'full_house', 'Full House', 'Full House', 'All 15 numbers on your digital Tambola ticket.', '', 0, 1, 5, true)
 on conflict (session_id, rule_key) do nothing;
 
 -- Pre-generate 50 guaranteed-unique randomized Tambola tickets

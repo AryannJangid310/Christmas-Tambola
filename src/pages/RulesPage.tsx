@@ -31,7 +31,7 @@ const PATTERN_GUIDES = [
     highlights: new Set([7, 29, 48, 59, 90]),
   },
   {
-    name: 'Full House (Bumper)',
+    name: 'Full House',
     desc: 'Every single one of the 15 numbers on your digital Tambola ticket.',
     highlights: new Set([3, 24, 45, 61, 82, 14, 33, 52, 68, 74, 7, 29, 48, 59, 90]),
   },

@@ -67,7 +67,7 @@ export const RULE_META: Record<
     tip: 'All 5 numbers present in the bottom row.',
   },
   full_house: {
-    label: 'Full House (Bumper)',
+    label: 'Full House',
     badge: 'All 15 Numbers',
     tip: 'Every single one of the 15 numbers on your ticket.',
   },
