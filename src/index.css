@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pine: #123B32;
+  --color-pine-deep: #0B2620;
+  --color-emerald: #1D604B;
+  --color-emerald-light: #287A60;
+  --color-festive-red: #A62E36;
+  --color-festive-red-dark: #842128;
+  --color-gold: #D5B16C;
+  --color-gold-light: #E8CF99;
+  --color-gold-dark: #B08B46;
+  --color-ivory: #FFF7E9;
+  --color-ivory-muted: #F3E7D1;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 17.5px;
+    font-family: var(--font-sans);
+    background-color: #123B32;
+    color: #FFF7E9;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(166, 46, 54, 0.36) 0%, transparent 42%),
+      radial-gradient(circle at 86% 6%, rgba(166, 46, 54, 0.32) 0%, transparent 38%),
+      radial-gradient(circle at 50% 24%, rgba(213, 177, 108, 0.14) 0%, transparent 42%),
+      radial-gradient(circle at 22% 96%, rgba(166, 46, 54, 0.28) 0%, transparent 45%),
+      radial-gradient(circle at 82% 88%, rgba(29, 96, 75, 0.52) 0%, transparent 48%),
+      #123B32;
+    overflow-x: hidden;
+  }
+
+  .font-display {
+    font-family: var(--font-serif);
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #D5B16C;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle gold-ivory hairline surface */
+.card-ivory {
+  background: linear-gradient(180deg, #FFFBF4 0%, #FFF7E9 100%);
+  color: #123B32;
+  border: 1px solid rgba(213, 177, 108, 0.45);
+  box-shadow: 0 20px 50px -24px rgba(5, 22, 18, 0.55);
+}
+
+.card-pine {
+  background: linear-gradient(155deg, rgba(29, 96, 75, 0.48) 0%, rgba(15, 48, 40, 0.88) 70%, rgba(102, 28, 34, 0.28) 100%);
+  border: 1px solid rgba(213, 177, 108, 0.34);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 50px -24px rgba(4, 18, 15, 0.65);
+}
+
+.card-crimson {
+  background: linear-gradient(150deg, #A62E36 0%, #862229 55%, #5D151B 100%);
+  border: 1.5px solid rgba(213, 177, 108, 0.55);
+  box-shadow: 0 24px 55px -20px rgba(40, 6, 10, 0.65);
+}
+
+.ribbon-top-border {
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, #A62E36 0%, #D5B16C 35%, #A62E36 65%, #D5B16C 100%) 1;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@keyframes eq-bounce {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  display: inline-block;
+  width: 2.5px;
+  height: 11px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transform-origin: bottom;
+  animation: eq-bounce 0.9s ease-in-out infinite;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #E8CF99 0%, #D5B16C 55%, #C19A51 100%);
+  color: #123B32;
+  box-shadow: 0 10px 24px -10px rgba(213, 177, 108, 0.65);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.btn-gold:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -10px rgba(213, 177, 108, 0.8);
+}
+
+.btn-gold:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-festive-red {
+  background: linear-gradient(135deg, #BA3941 0%, #A62E36 55%, #842128 100%);
+  color: #FFF7E9;
+  box-shadow: 0 10px 24px -10px rgba(166, 46, 54, 0.65);
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.btn-festive-red:hover:not(:disabled) {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+/* Lightweight CSS Snowfall */
+@keyframes snowfall-drift {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(28px, 108vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.snowflake {
+  position: fixed;
+  top: 0;
+  pointer-events: none;
+  user-select: none;
+  color: #FFF7E9;
+  z-index: 10;
+  will-change: transform, opacity;
+  animation-name: snowfall-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Twinkling garland lights */
+@keyframes light-twinkle {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.garland-bulb {
+  animation: light-twinkle 2.8s ease-in-out infinite;
+}
+
+/* Print layout for clean digital ticket printing */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #123B32 !important;
+  }
+  .no-print,
+  .snowflake {
+    display: none !important;
+  }
+  .print-ticket-only {
+    box-shadow: none !important;
+    border: 2px solid #123B32 !important;
+    margin: 0 auto !important;
+    max-width: 100% !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .garland-bulb {
+    animation: none !important;
+  }
+}
