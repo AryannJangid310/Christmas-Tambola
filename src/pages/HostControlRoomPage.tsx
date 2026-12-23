@@ -138,6 +138,24 @@ export function HostControlRoomPage() {
     }
   };
 
+  const handleRestartGame = async () => {
+    if (!window.confirm('Restart the game? This clears all called numbers and claims while keeping everyone’s tickets.')) {
+      return;
+    }
+    setError(null);
+    setAutoCall(false);
+    setBusy(true);
+    try {
+      await tambolaService.resetGame(false);
+      await Promise.all([refreshSummary(), loadPendingClaims()]);
+      pushToast({ tone: 'info', title: 'Game restarted! Ready to call #1.' });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to restart game.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const handleReviewPending = async (claimId: string, decision: 'verified' | 'rejected') => {
     try {
       await tambolaService.reviewClaim(claimId, decision, `Reviewed by host ${staffUser?.full_name ?? ''}`);
@@ -364,6 +382,16 @@ export function HostControlRoomPage() {
                 Undo
               </button>
             </div>
+
+            <button
+              type="button"
+              disabled={busy}
+              onClick={handleRestartGame}
+              className="mt-2.5 w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/8 hover:bg-white/15 border border-[#D5B16C]/35 text-[#E8CF99] text-xs font-bold disabled:opacity-40 transition-colors"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              Restart Game (Keep Tickets)
+            </button>
 
             {/* Auto-Call Controls */}
             <div className="mt-5 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
